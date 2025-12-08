@@ -1,0 +1,329 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* GOV.UK Design System Colors */
+  --govuk-text: #0b0c0c; /* Black */
+  --govuk-secondary-text: #505a5f; /* Dark grey */
+  --govuk-link: #1d70b8; /* Blue */
+  --govuk-link-hover: #003078; /* Dark blue */
+  --govuk-border: #b1b4b6; /* Mid grey */
+  --govuk-focus: #ffdd00; /* Yellow */
+  --govuk-focus-text: #0b0c0c; /* Black */
+  --govuk-error: #d4351c; /* Red */
+  --govuk-success: #00703c; /* Green */
+  --govuk-warning: #f47738; /* Orange */
+  --govuk-bg: #ffffff; /* White */
+  --govuk-bg-alt: #f3f2f1; /* Light grey */
+  --govuk-brand: #1d70b8; /* Blue */
+  --govuk-brand-hover: #003078; /* Dark blue */
+  
+  /* Component-specific colors */
+  --govuk-button: #00703c; /* Green */
+  --govuk-button-hover: #005a30; /* Dark green */
+  --govuk-button-shadow: #002d18; /* Darkest green */
+  --govuk-button-secondary: #f3f2f1; /* Light grey */
+  --govuk-button-secondary-hover: #dbdad9; /* Mid grey */
+  --govuk-input-border: #0b0c0c; /* Black */
+  --govuk-input-focus: #0b0c0c; /* Black */
+  --govuk-tag: #1d70b8; /* Blue */
+  --govuk-tag-dark: #003078; /* Dark blue */
+  --govuk-panel: #f3f2f1; /* Light grey */
+  --govuk-panel-border: #1d70b8; /* Blue */
+  
+  /* Enhanced colors for modern UI */
+  --accent-primary: #1d70b8;
+  --accent-secondary: #28a197;
+  --accent-tertiary: #f47738;
+  --gradient-start: #1d70b8;
+  --gradient-end: #28a197;
+  --card-shadow: rgba(0, 0, 0, 0.1);
+  --card-shadow-hover: rgba(0, 0, 0, 0.15);
+  
+  /* WCAG 2.2 AA compliant colors */
+  --wcag-link: var(--govuk-link);
+  --wcag-link-hover: var(--govuk-link-hover);
+  --wcag-focus: var(--govuk-focus);
+  --wcag-error: var(--govuk-error);
+  --wcag-success: var(--govuk-success);
+  --wcag-warning: var(--govuk-warning);
+}
+
+@layer base {
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    color: var(--govuk-text);
+    line-height: 1.5;
+    font-size: 16px; /* Base font size for accessibility */
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  /* Ensure sufficient color contrast */
+  a {
+    color: var(--wcag-link);
+  }
+  
+  a:hover {
+    color: var(--wcag-link-hover);
+  }
+  
+  a:focus {
+    outline: 3px solid var(--wcag-focus);
+    outline-offset: 0;
+  }
+  
+  /* Skip link for keyboard navigation */
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: var(--govuk-text);
+    color: var(--govuk-bg);
+    padding: 8px;
+    text-decoration: none;
+    z-index: 1000;
+  }
+  
+  .skip-link:focus {
+    top: 6px;
+  }
+  
+  /* Animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  @keyframes pulse {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  
+  .animate-fadeIn {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+  
+  .animate-slideInLeft {
+    animation: slideInLeft 0.5s ease-out forwards;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 2s infinite;
+  }
+}
+
+@layer components {
+  .govuk-button {
+    @apply inline-block px-6 py-3 text-base font-semibold text-center rounded shadow-sm cursor-pointer transition-all duration-200 ease-in-out transform;
+    background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+    color: var(--govuk-bg);
+    border: 2px solid transparent;
+    box-shadow: 0 4px 6px var(--card-shadow);
+  }
+
+  .govuk-button:hover {
+    background: linear-gradient(135deg, var(--gradient-end) 0%, var(--gradient-start) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px var(--card-shadow-hover);
+  }
+  
+  .govuk-button:active {
+    transform: translateY(0);
+  }
+
+  .govuk-button-secondary {
+    background-color: var(--govuk-button-secondary);
+    color: var(--govuk-text);
+    box-shadow: 0 2px 4px var(--card-shadow);
+  }
+
+  .govuk-button-secondary:hover {
+    background-color: var(--govuk-button-secondary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px var(--card-shadow-hover);
+  }
+  
+  .govuk-button-secondary:active {
+    transform: translateY(0);
+  }
+
+  .govuk-input {
+    @apply w-full px-3 py-2 text-base border-2 rounded transition-all duration-200;
+    border-color: var(--govuk-input-border);
+    box-shadow: 0 1px 2px var(--card-shadow);
+  }
+
+  .govuk-input:focus {
+    outline: 3px solid var(--govuk-focus);
+    outline-offset: 0;
+    box-shadow: inset 0 0 0 2px var(--govuk-focus-text), 0 2px 4px var(--card-shadow);
+  }
+  
+  /* Ensure form inputs have sufficient contrast */
+  .govuk-input {
+    border-width: 2px;
+  }
+  
+  /* Error styling with proper contrast */
+  .text-red-600 {
+    color: var(--wcag-error);
+  }
+
+  .govuk-panel {
+    @apply p-6 rounded-xl transition-all duration-300;
+    background-color: var(--govuk-panel);
+    border-left: 4px solid var(--govuk-panel-border);
+    box-shadow: 0 4px 6px var(--card-shadow);
+  }
+  
+  .govuk-panel:hover {
+    box-shadow: 0 6px 12px var(--card-shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .govuk-panel-critical {
+    border-left-color: var(--govuk-error);
+    background: linear-gradient(135deg, #fef7f7 0%, #fceaea 100%);
+  }
+  
+  /* Ensure all panels have proper contrast */
+  .govuk-panel, .govuk-panel-critical, .govuk-panel-urgent, .govuk-panel-good {
+    border-left-width: 4px;
+  }
+
+  .govuk-panel-urgent {
+    border-left-color: var(--govuk-warning);
+    background: linear-gradient(135deg, #fff8f5 0%, #fdeadf 100%);
+  }
+
+  .govuk-panel-good {
+    border-left-color: var(--govuk-success);
+    background: linear-gradient(135deg, #f3fdf8 0%, #e9fcf3 100%);
+  }
+
+  .govuk-tag {
+    @apply inline-block px-3 py-1 text-sm font-semibold rounded-full;
+    background-color: var(--govuk-tag);
+    color: var(--govuk-bg);
+  }
+
+  .govuk-tag-critical {
+    background-color: var(--govuk-error);
+  }
+  
+  /* Ensure tags have sufficient contrast */
+  .govuk-tag, .govuk-tag-critical, .govuk-tag-urgent, .govuk-tag-advisory, .govuk-tag-good {
+    padding: 0.25em 0.75em;
+    font-size: 0.875rem;
+    box-shadow: 0 2px 4px var(--card-shadow);
+  }
+
+  .govuk-tag-urgent {
+    background-color: var(--govuk-warning);
+  }
+
+  .govuk-tag-advisory {
+    background-color: var(--govuk-focus);
+    color: var(--govuk-focus-text);
+  }
+
+  .govuk-tag-good {
+    background-color: var(--govuk-success);
+  }
+  
+  /* Card enhancements */
+  .card-enhanced {
+    @apply rounded-xl p-6 transition-all duration-300;
+    background: white;
+    box-shadow: 0 4px 6px var(--card-shadow);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+  }
+  
+  .card-enhanced:hover {
+    box-shadow: 0 8px 15px var(--card-shadow-hover);
+    transform: translateY(-3px);
+  }
+  
+  /* Header enhancements */
+  .header-gradient {
+    background: linear-gradient(135deg, #003078 0%, #1d70b8 100%);
+  }
+  
+  /* Footer enhancements */
+  .footer-dark {
+    background: linear-gradient(135deg, #0b0c0c 0%, #2a2d2e 100%);
+  }
+  
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Floating elements */
+  .floating {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
+  
+  /* Staggered animations */
+  .staggered-animation > *:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  
+  .staggered-animation > *:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  
+  .staggered-animation > *:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  
+  .staggered-animation > *:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+}
